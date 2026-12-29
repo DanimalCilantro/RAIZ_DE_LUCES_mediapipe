@@ -1,0 +1,22 @@
+# Python virtual environments & caches
+.venv/
+**/.venv/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Upstream Google GNM source tree (re-installable from GNM-main.zip)
+gnm_tracker/GNM/
+
+# TouchDesigner auto-backups, crash logs, & local agent files
+Backup/
+logs/
+*.dmp
+.agents/
+tdmcp.tox
+
+# OS clutter
+Thumbs.db
+desktop.ini
+.DS_Store
