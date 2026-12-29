@@ -158,10 +158,31 @@ class MPTrackerExt:
 		except Exception:
 			pass
 
+	@staticmethod
+	def _resolve_project_path(raw_path, fallback_rel):
+		raw = str(raw_path or '').strip()
+		if raw and os.path.isfile(raw):
+			return raw
+		candidates = []
+		if raw and not os.path.isabs(raw):
+			candidates.append(os.path.join(project.folder, raw))
+		candidates.append(os.path.join(project.folder, fallback_rel))
+		candidates.append(os.path.join(project.folder, 'RAÍZ DE LUCES', fallback_rel))
+		for c in candidates:
+			if os.path.isfile(c):
+				return os.path.abspath(c)
+		return raw
+
 	def StartWorker(self):
 		self.StopWorker()
-		py_path = str(self.ownerComp.par.Pythonpath.eval()).strip()
-		script_path = str(self.ownerComp.par.Workerscript.eval()).strip()
+		py_path = self._resolve_project_path(
+			self.ownerComp.par.Pythonpath.eval(),
+			os.path.join('mediapipe_tracker', '.venv', 'Scripts', 'python.exe'),
+		)
+		script_path = self._resolve_project_path(
+			self.ownerComp.par.Workerscript.eval(),
+			os.path.join('mediapipe_tracker', 'mp_worker.py'),
+		)
 		port = int(self.ownerComp.par.Port.eval())
 
 		if not os.path.isfile(py_path):
